@@ -3148,28 +3148,28 @@
         if (shopView !== 'fun') return;
         grid.innerHTML = '';
         if (!gifts.length) { grid.innerHTML = '<div class="cust-empty">No classic gifts found.</div>'; return; }
-    
+        
         grid.insertAdjacentHTML('beforeend', `<div class="shop-section-title">Classic gifts — not upgradable yet</div>`);
-    
+        
         gifts.forEach(({ id, name, price, imageUrl }) => {
             const el = document.createElement('div'); 
             el.className = 'buy-gift-item fun-gift';
         
-            // Проверяем, есть ли своя ссылка (imageUrl), иначе берем с CDN
+            // Проверяем, есть ли у подарка своя ссылка (imageUrl), иначе берем с CDN
             let imgSrc = imageUrl ? imageUrl : `${CDN_BASE}originals/${id}/Original.png`;
 
             el.innerHTML = `
             <div class="image-container"><img src="${imgSrc}" loading="lazy" decoding="async" alt=""></div>
             <div class="star-price-pill"><span class="star">⭐</span>${price}</div>`;
         
-            // Если картинка не загрузилась, можно скрыть элемент
+            // Если картинка не загрузилась, скрываем элемент, чтобы не было пустого квадрата
             el.querySelector('img').onerror = () => { 
-                 // el.style.display = 'none'; 
+                 // el.style.display = 'none'; // Раскомментируй, если хочешь скрывать битые картинки
             };
 
             el.onclick = () => buyGift(id, name, 1, { basic: true, price });
         
-            el.addEventListener('touchstart', (e) => { appRuntime.longPressTimer = setTimeout(() => { haptic('medium'); openQtyModal(id, name, { basic: true, price }); }, 500); }, {passive:false});
+            el.addEventListener('touchstart', (e) => { appRuntime.longPressTimer = setTimeout(() => { haptic('medium'); openQtyModal    (id, name, { basic: true, price }); }, 500); }, {passive:false});
             el.addEventListener('touchend', cancelLongPress);
             el.addEventListener('contextmenu', (e) => { e.preventDefault(); openQtyModal(id, name, { basic: true, price }); });
         
