@@ -3106,7 +3106,7 @@
         "5170144170496491616": { name: "Birthday Cake", price: 50 }, "5170314324215857265": { name: "Bouquet", price: 50 },
         "5170564780938756245": { name: "Rocket", price: 50 }, "6028601630662853006": { name: "Champagne", price: 50 },
         "5168043875654172773": { name: "Trophy", price: 100 }, "5170690322832818290": { name: "Ring", price: 100 },
-        "5170521118301225164": { name: "Diamond", price: 100 }, "5170521118301225169": { name: "Test Gift", price: 100 }
+        "5170521118301225164": { name: "Diamond", price: 100 }, "5170521118301225169": { name: "Test Gift", price: 100, imageUr: "https://i.pinimg.com/originals/ff/f4/dc/fff4dcc7e80197bb1f3056145c1cd10f.png" }
     };
     
     let funGiftsCache = null;
@@ -3148,17 +3148,31 @@
         if (shopView !== 'fun') return;
         grid.innerHTML = '';
         if (!gifts.length) { grid.innerHTML = '<div class="cust-empty">No classic gifts found.</div>'; return; }
+    
         grid.insertAdjacentHTML('beforeend', `<div class="shop-section-title">Classic gifts — not upgradable yet</div>`);
-        gifts.forEach(({ id, name, price }) => {
-            const el = document.createElement('div'); el.className = 'buy-gift-item fun-gift';
+    
+        gifts.forEach(({ id, name, price, imageUrl }) => {
+            const el = document.createElement('div'); 
+            el.className = 'buy-gift-item fun-gift';
+        
+            // Проверяем, есть ли своя ссылка (imageUrl), иначе берем с CDN
+            let imgSrc = imageUrl ? imageUrl : `${CDN_BASE}originals/${id}/Original.png`;
+
             el.innerHTML = `
-                <div class="image-container"><img src="${CDN_BASE}originals/${id}/Original.png" loading="lazy" decoding="async" alt=""></div>
-                <div class="star-price-pill"><span class="star">⭐</span>${price}</div>`;
-            el.querySelector('img').onerror = () => el.remove();
+            <div class="image-container"><img src="${imgSrc}" loading="lazy" decoding="async" alt=""></div>
+            <div class="star-price-pill"><span class="star">⭐</span>${price}</div>`;
+        
+            // Если картинка не загрузилась, можно скрыть элемент
+            el.querySelector('img').onerror = () => { 
+                 // el.style.display = 'none'; 
+            };
+
             el.onclick = () => buyGift(id, name, 1, { basic: true, price });
+        
             el.addEventListener('touchstart', (e) => { appRuntime.longPressTimer = setTimeout(() => { haptic('medium'); openQtyModal(id, name, { basic: true, price }); }, 500); }, {passive:false});
             el.addEventListener('touchend', cancelLongPress);
             el.addEventListener('contextmenu', (e) => { e.preventDefault(); openQtyModal(id, name, { basic: true, price }); });
+        
             grid.appendChild(el);
         });
     }
