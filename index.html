@@ -4600,7 +4600,7 @@
     function ensureWallet() {
         if (state.wallet) return;
         state.wallet = {
-            balance: 10, currency: 'USD', address: seededAddr(`${Date.now()}${Math.random()}`), recents: [],
+            balance: 10, currency: 'RUB', address: seededAddr(`${Date.now()}${Math.random()}`), recents: [],
             card: { themeId: null, stickers: [] }, listings: [],
             txs: [{ id: Date.now(), ts: Date.now(), kind: 'in', peer: 'Welcome Bonus', note: 'Incoming transfer', amount: 10 }]
         };
@@ -5299,7 +5299,7 @@
         (navigator.clipboard ? navigator.clipboard.writeText(a) : Promise.reject()).then(() => showToast('Address copied'), () => showToast(a));
     }
     function walletTopUp(v) {
-        addWalletTx({ kind: 'topup', peer: 'Demo Top-up', note: 'Added with cash', amount: v });
+        addWalletTx({ kind: 'topup', peer: 'Top-up', note: 'Added with cash', amount: v });
         hapticNotify('success'); closeModal('w-receive-modal');
         walletUI.tab = 'tx'; renderWalletTab();
         showToast(`+${gramStr(v)} GRAM added`);
